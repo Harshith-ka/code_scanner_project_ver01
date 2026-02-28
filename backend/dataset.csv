@@ -1,0 +1,88 @@
+code,label
+"def hello(): print('hello world')",Safe
+"SELECT * FROM users WHERE id = ?",Safe
+"import os\nprint('starting app')",Safe
+"document.getElementById('app').textContent = data;",Safe
+"with open('config.json', 'r') as f: data = json.load(f)",Safe
+"function calculate(a, b) { return a + b; }",Safe
+"const names = ['Alice', 'Bob']; names.map(n => console.log(n));",Safe
+"class User { constructor(name) { this.name = name; } }",Safe
+"$db->prepare('SELECT * FROM users WHERE email = :email');",Safe
+"import React from 'react'; const App = () => <div>Hello</div>;",Safe
+"console.log('User logged in successfully');",Safe
+"let score = 100;",Safe
+"def get_user_by_id(user_id):\n    return db.query(User).filter(User.id == user_id).first()",Safe
+"try:\n    perform_action()\nexcept Exception as e:\n    log_error(e)",Safe
+"SELECT name, email FROM clients LIMIT 10;",Safe
+"UPDATE products SET price = 9.99 WHERE id = 1;",Safe
+"from pydantic import BaseModel",Safe
+"print('Loading configuration...')",Safe
+"const user = { id: 1, role: 'admin' };",Safe
+"fs.readFileSync('package.json', 'utf8');",Safe
+"query = 'SELECT * FROM users WHERE name = ' + user_input",SQLi
+"cursor.execute(f'SELECT count(*) FROM table WHERE id={id}')",SQLi
+"db.execute(\"UPDATE users SET email='\" + req.body.email + \"' WHERE id=\" + req.body.id)",SQLi
+"String query = \"SELECT * FROM Accounts WHERE username = '\" + username + \"' And password = '\" + password + \"'\";",SQLi
+"$sql = \"SELECT * FROM users WHERE user_name = '\" . $user_name . \"'\";",SQLi
+"cursor.execute('DELETE FROM records WHERE user_id = %s' % (user_info))",SQLi
+"query = f\"INSERT INTO logs (message) VALUES ('{user_msg}')\"",SQLi
+"exec_sql(\"SELECT * FROM students WHERE grade = \" + grade_str)",SQLi
+"const sql = `SELECT * FROM auth WHERE key = '${apiKey}'`;",SQLi
+"connection.query('SELECT * FROM users WHERE id = ' + req.params.id);",SQLi
+"execute_query('SELECT * FROM products WHERE category = ' + category_name)",SQLi
+"db.query(\"SELECT * FROM admins WHERE token = '\" + token + \"'\")",SQLi
+"SELECT * FROM users WHERE name = 'admin' OR 1=1;",SQLi
+"SELECT password FROM accounts WHERE email = '\" + email + \"' -- \";",SQLi
+"cursor.execute('UPDATE config SET val = ' + value)",SQLi
+"cursor.execute('SELECT * FROM Users WHERE User = \'{}\''.format(user))",SQLi
+"document.getElementById('app').innerHTML = userInput;",XSS
+"res.send('<h1>' + req.query.name + '</h1>')",XSS
+"document.write(location.hash);",XSS
+"$('#result').html(data.message);",XSS
+"return HttpResponse('Hello ' + request.GET.get('name'))",XSS
+"echo 'Welcome back, ' . $_GET['username'];",XSS
+"div.innerHTML = `<img src='${userAvatar}' />`;",XSS
+"const template = '<div>' + userBio + '</div>'; document.body.innerHTML = template;",XSS
+"document.querySelector('.profile').innerHTML = request.getParameter('bio');",XSS
+"out.println(\"<b>\" + request.getParameter(\"search\") + \"</b>\");",XSS
+"eval(request.body.code)",RCE
+"os.system('ping ' + target)",RCE
+"subprocess.Popen(['ls', target])",RCE
+"exec(user_provided_script)",RCE
+"child_process.exec('curl ' + url);",RCE
+"system($_GET['cmd']);",RCE
+"shell_exec('nslookup ' . $domain);",RCE
+"Runtime.getRuntime().exec(request.getParameter(\"command\"));",RCE
+"eval('console.log(' + req.query.msg + ')');",RCE
+"subprocess.call(user_input, shell=True)",RCE
+"include($_GET['file']);",LFI
+"fs.readFile(req.query.path, (err, data) => {})",LFI
+"require($_POST['module'] . '.php');",LFI
+"open(request.GET.get('filepath')).read()",LFI
+"readfile($user_template);",LFI
+"File f = new File(request.getParameter(\"logFile\"));",LFI
+"fs.readFileSync(path.join(__dirname, req.param('view')));",LFI
+"include(request.args.get('page'))",LFI
+"require_once($controller . '.php');",LFI
+"res.download(req.query.file);",LFI
+"app.get('/download', (req, res) => res.sendFile(req.query.path));",LFI
+"include_once($_GET['template']);",LFI
+"require_once($_REQUEST['plugin'] . '.php');",LFI
+"import subprocess; subprocess.Popen(flask.request.args.get('cmd'))",RCE
+"os.system(f'ping {request.form[\"ip\"]}')",RCE
+"Runtime.getRuntime().exec(new String[]{""sh"", ""-c"", request.getParameter(""cmd"")});",RCE
+"System.Diagnostics.Process.Start(Request.QueryString[\"exe\"]);",RCE
+"echo '<script>alert(\"' . $_POST['search'] . '\");</script>';",XSS
+"document.write(new URLSearchParams(window.location.search).get('q'));",XSS
+"<img src=x onerror=eval(atob(location.hash.slice(1)))>",XSS
+"SELECT * FROM users WHERE email = 'admin@admin.com' OR 1=1--",SQLi
+"UPDATE accounts SET balance = balance + 1000 WHERE id = \" + req.body.id + \";",SQLi
+"db.execute('DELETE FROM users WHERE id = %s' % request.args.get('id'))",SQLi
+"db.query(f\"SELECT * FROM secrets WHERE key='{api_key}'\")",SQLi
+"document.getElementById('profile').outerHTML = '<div>' + userInput + '</div>';",XSS
+"readfile('../../../etc/passwd');",LFI
+"fs.readFileSync(__dirname + '/logs/' + req.query.file);",LFI
+"subprocess.call(request.GET.get('command'), shell=True)",RCE
+"require(userPath);",LFI
+"import asyncio; await asyncio.create_subprocess_shell(req.query['cmd'])",RCE
+"cursor.execute('SELECT * FROM Users WHERE User = \'{}\''.format(user))",SQLi
